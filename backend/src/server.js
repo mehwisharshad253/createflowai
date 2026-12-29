@@ -13,9 +13,10 @@ import historyRoutes from './routes/history.js'
 const app = express()
 const PORT = Number(process.env.PORT) || 5000
 
+const normalizeOrigin = (url = '') => url.trim().replace(/\/+$/, '')
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((o) => o.trim())
+  .map(normalizeOrigin)
   .filter(Boolean)
 
 app.use((_req, res, next) => {
@@ -28,7 +29,8 @@ app.use((_req, res, next) => {
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || origin.startsWith('http://localhost:')) {
+      const normalized = normalizeOrigin(origin)
+      if (!origin || allowedOrigins.includes(normalized) || normalized.startsWith('http://localhost:')) {
         return callback(null, true)
       }
       return callback(new Error('Not allowed by CORS'))
@@ -38,6 +40,33 @@ app.use(
 )
 
 app.use(express.json({ limit: '1mb' }))
+
+// Lazy one-time initialization for serverless environments (Vercel)
+let demoSeeded = false
+async function ensureReady(req, res, next) {
+  try {
+    const dbOk = await connectDB()
+    if (!demoSeeded && (dbOk || !process.env.VERCEL)) {
+      demoSeeded = true
+      try {
+        await ensureDemoUser()
+      } catch (seedErr) {
+        demoSeeded = false
+        console.warn('[Auth] Demo seed warning:', seedErr.message)
+      }
+    }
+    if (process.env.VERCEL && !dbOk && req.path !== '/api/health' && req.path !== '/') {
+      return res.status(503).json({
+        message: 'Database is not connected. Verify MONGO_URI in Vercel Environment Variables.',
+      })
+    }
+    return next()
+  } catch (err) {
+    return next(err)
+  }
+}
+
+app.use(ensureReady)
 
 const authLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
@@ -51,11 +80,19 @@ const generateLimiter = createRateLimiter({
   message: 'Generation rate limit reached. Please wait a minute before trying again.',
 })
 
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'CreatorFlow AI API',
+    health: '/api/health',
+  })
+})
+
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
     service: 'CreatorFlow AI API',
-    database: isMongoConnected() ? 'mongodb' : 'local-json',
+    database: isMongoConnected() ? 'mongodb' : process.env.VERCEL ? 'disconnected' : 'local-json',
     ai: isGeminiConfigured() ? 'gemini' : 'demo',
     timestamp: new Date().toISOString(),
   })
@@ -78,6 +115,7 @@ app.use((err, _req, res, _next) => {
 async function start() {
   await connectDB()
   await ensureDemoUser()
+  demoSeeded = true
   app.listen(PORT, () => {
     console.log(`[Server] CreatorFlow AI API running at http://localhost:${PORT}`)
     console.log(
@@ -90,4 +128,8 @@ async function start() {
   })
 }
 
-start()
+if (!process.env.VERCEL) {
+  start()
+}
+
+export default app
