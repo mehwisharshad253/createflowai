@@ -40,7 +40,10 @@ function analyzeOutput(text = '') {
 function ResultCard({ item, loading, onRegenerate, emptyText }) {
   const [copied, setCopied] = useState(false)
   const [statusOverride, setStatusOverride] = useState(null)
-  const status = statusOverride?.id === item?.id ? statusOverride.status : item?.status || 'draft'
+  const status =
+    statusOverride && item?.id && statusOverride.id === item.id
+      ? statusOverride.status
+      : item?.status || 'draft'
 
   const metrics = useMemo(() => analyzeOutput(item?.output), [item?.output])
 
