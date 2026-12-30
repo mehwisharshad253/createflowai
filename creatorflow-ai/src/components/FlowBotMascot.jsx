@@ -4,50 +4,40 @@ import { Sparkles, X } from 'lucide-react'
 
 const TIPS_BY_ROUTE = {
   '/': [
-    'Oye hoye! 1 product daalo, 6 ads free pao! 🥺✨',
-    'Hehe main idher hi hoon — Live Demo dekho! 💛',
-    'eBay ya Shopify store? Chal saath mil kar grow karein! 🚀',
-    'Scroll neeche karo, poori site magic dikhayegi! ✨',
+    'Enter 1 product to generate 6 ready-to-post promo assets.',
+    'Try the live demo — no credit card required.',
+    'Built for eBay, Shopify, and e-commerce sellers.',
   ],
   '/dashboard': [
-    'Shabash seller ji! Aaj kya launch karna hai? 💖',
-    'Thoda pani pi lo ☕ phir 1 Campaign Kit banate hain!',
-    'Ctrl + K dabao — super speed mein jump karo! ⚡',
+    'Press Ctrl + K to jump to any tool or saved item.',
+    'Check your 7-day output chart and time-saved metrics.',
+    'Open Pipeline to switch between Board and Calendar views.',
   ],
   '/campaign-kit': [
-    'Product name likho… main 6 cute ads paka doon! 🍳',
-    'Brand Voice ON rakho, full swag mein likhunga! 😎',
-    'Ek click mein poora pack ready! 🎉',
+    'Keep Brand Voice ON to match your store tone automatically.',
+    'Use Download .txt to export the full launch pack.',
+    'Every generated kit is auto-saved to Pipeline → Ready.',
   ],
   '/pipeline': [
-    'Cards ko Posted par phenk ke party karo! 🥳',
-    'Calendar view mein dates set karo boss! 📅',
+    'Switch between Board and Calendar using the top toggle.',
+    'Click any card to edit its status or scheduled post date.',
   ],
   '/brand-voice': [
-    'eBay Seller preset dabao — 1 second setup! ⚡',
-    'Roman Urdu ya English — dono meri favorite hain! 💛',
+    'Start quickly with the eBay / E-commerce Seller preset.',
+    'Save your language and CTA once — applied to every tool.',
   ],
   default: [
-    'Hehe mujhe dekh rahe ho? Click karo na! 🥺',
-    'Aaj 1 post pakka — main saath hoon! ✨',
-    'Cute lag raha hoon na? Sales bhi cute aayengi! 💰',
+    'Click any output card to copy, save, or move to Pipeline.',
+    'Check the Readiness Score bar before publishing your post.',
   ],
 }
 
-const IDLE_MOMENTS = [
-  'Hehe dekh raha hoon… 👀',
-  '1 kit bana lo na pls 🥺',
-  'Pani pi lo cutie! 💧',
-  'Full vibes! 💛✨',
-  'Sales aa rahi hain! 🚀',
-]
-
 /**
- * Pure floating glossy golden-yellow cube buddy — closed cute mouth, no arms or feet!
- * Supports moods: 'happy' | 'thinking' | 'party' | 'sit' | 'look' | 'sleep'
+ * Clean, minimal, glossy golden-yellow rounded-cube mascot.
+ * No arms, no feet, no hearts/stars clutter — closed soft smile & expressive eyes.
  */
 export function CuteCubeBuddy({
-  size = 82,
+  size = 104,
   eyeOffset = { x: 0, y: 0 },
   mood = 'happy',
   flip = 1,
@@ -58,7 +48,6 @@ export function CuteCubeBuddy({
 
   const isSitting = mood === 'sit'
   const isSleep = mood === 'sleep'
-  const isParty = mood === 'party'
   const isLook = mood === 'look'
 
   const eyeShiftX = Math.max(-4.2, Math.min(4.2, eyeOffset.x))
@@ -69,7 +58,7 @@ export function CuteCubeBuddy({
       width={size}
       height={size}
       viewBox="0 0 112 108"
-      className="drop-shadow-[0_12px_24px_rgba(245,158,11,0.48)]"
+      className="drop-shadow-[0_14px_26px_rgba(245,158,11,0.42)]"
       style={{ transform: `scaleX(${flip})`, transition: 'transform 0.3s ease' }}
     >
       <defs>
@@ -84,59 +73,13 @@ export function CuteCubeBuddy({
         </linearGradient>
       </defs>
 
-      {/* Ambient tiny floating sparkles */}
-      <path
-        className="star-pop"
-        d="M12 22 L14.4 27.2 L19.6 29.6 L14.4 32 L12 37.2 L9.6 32 L4.4 29.6 L9.6 27.2 Z"
-        fill="#fde047"
-      />
-      <path
-        className="star-pop-delayed"
-        d="M99 18 L101 22 L105 24 L101 26 L99 30 L97 26 L93 24 L97 22 Z"
-        fill="#fb923c"
-      />
-
-      {/* Floating pink hearts during party / chill sit moments */}
-      {(isParty || isSitting) && (
-        <>
-          <path
-            className="heart-float"
-            d="M22 14 C19 10 13 12 15 17 C16.5 20 22 23 22 23 C22 23 27.5 20 29 17 C31 12 25 10 22 14 Z"
-            fill="#fb7185"
-          />
-          <path
-            className="heart-float-delayed"
-            d="M90 15 C87.5 12 83 13.5 84.5 17.5 C85.7 20 90 22.5 90 22.5 C90 22.5 94.3 20 95.5 17.5 C97 13.5 92.5 12 90 15 Z"
-            fill="#f472b6"
-          />
-        </>
-      )}
-
-      {/* Cozy floating zZz while sleeping */}
-      {isSleep && (
-        <g fill="#fde68a" fontWeight="800" fontFamily="Inter, sans-serif">
-          <text x="82" y="22" fontSize="12" className="zzz-float">
-            z
-          </text>
-          <text
-            x="92"
-            y="12"
-            fontSize="15"
-            className="zzz-float"
-            style={{ animationDelay: '0.7s' }}
-          >
-            Z
-          </text>
-        </g>
-      )}
-
-      {/* 3D rounded cube outer depth (pure floating body — no arms or feet) */}
+      {/* Clean 3D rounded cube body */}
       <rect
-        x="18"
-        y={isSitting ? 22 : 16}
-        width="76"
-        height="78"
-        rx="29"
+        x="16"
+        y={isSitting ? 20 : 14}
+        width="80"
+        height="82"
+        rx="30"
         fill={`url(#${sideId})`}
         stroke="#5b2606"
         strokeWidth="4"
@@ -144,40 +87,40 @@ export function CuteCubeBuddy({
 
       {/* Sunny glossy front face */}
       <rect
-        x="23"
-        y={isSitting ? 24 : 18}
-        width="68"
-        height="72"
-        rx="25"
+        x="21"
+        y={isSitting ? 22 : 16}
+        width="72"
+        height="76"
+        rx="26"
         fill={`url(#${frontId})`}
         stroke="#5b2606"
         strokeWidth="3.2"
       />
 
-      {/* Glossy jelly highlights */}
+      {/* Soft glossy highlights */}
       <path
-        d={isSitting ? 'M36 34 Q52 27 70 33' : 'M36 28 Q52 21 70 27'}
+        d={isSitting ? 'M35 33 Q52 25 72 32' : 'M35 27 Q52 19 72 26'}
         fill="none"
         stroke="#ffffff"
         strokeWidth="4.8"
         strokeLinecap="round"
-        opacity="0.78"
+        opacity="0.76"
       />
-      <ellipse cx="80" cy={isSitting ? 46 : 40} rx="3.6" ry="7.8" fill="#ffffff" opacity="0.7" />
-      <circle cx="80" cy={isSitting ? 58 : 52} r="2.7" fill="#ffffff" opacity="0.65" />
+      <ellipse cx="82" cy={isSitting ? 46 : 40} rx="3.6" ry="8" fill="#ffffff" opacity="0.68" />
+      <circle cx="82" cy={isSitting ? 59 : 53} r="2.7" fill="#ffffff" opacity="0.62" />
 
-      {/* Big sparkling kawaii eyes */}
+      {/* Big clean expressive eyes */}
       {isSleep ? (
         <g>
           <path
-            d="M35 56 Q44 62 53 56"
+            d="M34 56 Q44 62 54 56"
             fill="none"
             stroke="#5b2606"
             strokeWidth="3.6"
             strokeLinecap="round"
           />
           <path
-            d="M61 56 Q70 62 79 56"
+            d="M61 56 Q71 62 81 56"
             fill="none"
             stroke="#5b2606"
             strokeWidth="3.6"
@@ -186,120 +129,86 @@ export function CuteCubeBuddy({
         </g>
       ) : (
         <g className={isLook ? '' : 'mascot-blink'}>
-          {/* Left big eye */}
+          {/* Left eye */}
           <ellipse
-            cx="44"
+            cx="43"
             cy={isSitting ? 56 : 50}
-            rx="12.6"
-            ry="14.6"
+            rx="13"
+            ry="15"
             fill="#ffffff"
             stroke="#5b2606"
             strokeWidth="3"
           />
           <ellipse
-            cx={45 + eyeShiftX}
+            cx={44 + eyeShiftX}
             cy={(isSitting ? 57 : 51) + eyeShiftY}
-            rx="7"
-            ry="8.4"
+            rx="7.1"
+            ry="8.6"
             fill="#1f1410"
-          />
-          <circle
-            cx={42.2 + eyeShiftX}
-            cy={(isSitting ? 52.8 : 46.8) + eyeShiftY}
-            r="3.2"
-            fill="#ffffff"
-          />
-          <circle
-            cx={47.8 + eyeShiftX}
-            cy={(isSitting ? 60.5 : 54.5) + eyeShiftY}
-            r="1.7"
-            fill="#ffffff"
           />
           <circle
             cx={41.2 + eyeShiftX}
-            cy={(isSitting ? 58.5 : 52.5) + eyeShiftY}
-            r="1.1"
-            fill="#fde047"
-          />
-
-          {/* Right big eye */}
-          <ellipse
-            cx="70"
-            cy={isSitting ? 56 : 50}
-            rx="12.6"
-            ry="14.6"
-            fill="#ffffff"
-            stroke="#5b2606"
-            strokeWidth="3"
-          />
-          <ellipse
-            cx={69 + eyeShiftX}
-            cy={(isSitting ? 57 : 51) + eyeShiftY}
-            rx="7"
-            ry="8.4"
-            fill="#1f1410"
-          />
-          <circle
-            cx={66.2 + eyeShiftX}
             cy={(isSitting ? 52.8 : 46.8) + eyeShiftY}
             r="3.2"
             fill="#ffffff"
           />
           <circle
-            cx={71.8 + eyeShiftX}
+            cx={46.8 + eyeShiftX}
             cy={(isSitting ? 60.5 : 54.5) + eyeShiftY}
             r="1.7"
             fill="#ffffff"
           />
+
+          {/* Right eye */}
+          <ellipse
+            cx="71"
+            cy={isSitting ? 56 : 50}
+            rx="13"
+            ry="15"
+            fill="#ffffff"
+            stroke="#5b2606"
+            strokeWidth="3"
+          />
+          <ellipse
+            cx={70 + eyeShiftX}
+            cy={(isSitting ? 57 : 51) + eyeShiftY}
+            rx="7.1"
+            ry="8.6"
+            fill="#1f1410"
+          />
           <circle
-            cx={65.2 + eyeShiftX}
-            cy={(isSitting ? 58.5 : 52.5) + eyeShiftY}
-            r="1.1"
-            fill="#fde047"
+            cx={67.2 + eyeShiftX}
+            cy={(isSitting ? 52.8 : 46.8) + eyeShiftY}
+            r="3.2"
+            fill="#ffffff"
+          />
+          <circle
+            cx={72.8 + eyeShiftX}
+            cy={(isSitting ? 60.5 : 54.5) + eyeShiftY}
+            r="1.7"
+            fill="#ffffff"
           />
         </g>
       )}
 
-      {/* Extra-cute rosy coral blush with little shine */}
-      <ellipse cx="34" cy={isSitting ? 73 : 67} rx="7.2" ry="4" fill="#fb7185" opacity="0.9" />
-      <ellipse cx="80" cy={isSitting ? 73 : 67} rx="7.2" ry="4" fill="#fb7185" opacity="0.9" />
-      <circle cx="31.5" cy={isSitting ? 71.8 : 65.8} r="1.4" fill="#fff1f2" opacity="0.85" />
-      <circle cx="77.5" cy={isSitting ? 71.8 : 65.8} r="1.4" fill="#fff1f2" opacity="0.85" />
+      {/* Subtle rosy cheeks */}
+      <ellipse cx="33" cy={isSitting ? 74 : 68} rx="7.2" ry="4" fill="#fb7185" opacity="0.85" />
+      <ellipse cx="81" cy={isSitting ? 74 : 68} rx="7.2" ry="4" fill="#fb7185" opacity="0.85" />
 
-      {/* Always closed cute smile */}
-      {isSleep ? (
-        <path
-          d="M52 74 Q57 78 62 74"
-          fill="none"
-          stroke="#5b2606"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      ) : isLook ? (
-        <path
-          d="M50 71 Q53.5 75.5 57 71 Q60.5 75.5 64 71"
-          fill="none"
-          stroke="#5b2606"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      ) : isParty ? (
-        <path
-          d="M49 69 Q57 78 65 69"
-          fill="none"
-          stroke="#5b2606"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
-      ) : (
-        <path
-          d={isSitting ? 'M51 74 Q57 79.5 63 74' : 'M50 69 Q57 75.5 64 69'}
-          fill="none"
-          stroke="#5b2606"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-      )}
+      {/* Closed gentle smile */}
+      <path
+        d={
+          isLook
+            ? 'M50 72 Q53.5 76 57 72 Q60.5 76 64 72'
+            : isSitting || isSleep
+              ? 'M51 75 Q57 80 63 75'
+              : 'M50 70 Q57 76.5 64 70'
+        }
+        fill="none"
+        stroke="#5b2606"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
     </svg>
   )
 }
@@ -307,12 +216,11 @@ export function CuteCubeBuddy({
 function FlowBotMascot() {
   const { pathname } = useLocation()
   const [hidden, setHidden] = useState(false)
-  const [posX, setPosX] = useState(78)
+  const [posX, setPosX] = useState(80)
   const [direction, setDirection] = useState(-1)
   const [behavior, setBehavior] = useState('sit')
   const [paused, setPaused] = useState(false)
-  const [showBubble, setShowBubble] = useState(true)
-  const [bubbleText, setBubbleText] = useState('')
+  const [showBubble, setShowBubble] = useState(false)
   const [tipIndex, setTipIndex] = useState(0)
   const [cursorEye, setCursorEye] = useState({ x: 0, y: 0 })
   const [autoEye, setAutoEye] = useState({ x: 0, y: 0 })
@@ -327,14 +235,9 @@ function FlowBotMascot() {
   }, [paused, behavior])
 
   const tips = useMemo(() => TIPS_BY_ROUTE[pathname] || TIPS_BY_ROUTE.default, [pathname])
-  const displayTip = bubbleText || tips[tipIndex % tips.length]
+  const displayTip = tips[tipIndex % tips.length]
 
-  useEffect(() => {
-    const timer = setTimeout(() => setShowBubble(false), 6500)
-    return () => clearTimeout(timer)
-  }, [])
-
-  // Autonomous cute personality loop: walk -> look -> sit cozy -> walk -> quick nap -> sit
+  // Calm cute loop: walk -> look around -> sit cozy -> walk -> brief rest -> sit
   useEffect(() => {
     if (hidden) return
     if (
@@ -345,15 +248,14 @@ function FlowBotMascot() {
     }
 
     const cycle = [
-      { next: 'walk', duration: 4600 },
-      { next: 'look', duration: 3400 },
-      { next: 'sit', duration: 5800 },
-      { next: 'walk', duration: 4000 },
-      { next: 'sleep', duration: 4000 },
-      { next: 'sit', duration: 4800 },
+      { next: 'walk', duration: 4800 },
+      { next: 'look', duration: 3600 },
+      { next: 'sit', duration: 6000 },
+      { next: 'walk', duration: 4200 },
+      { next: 'sleep', duration: 3800 },
+      { next: 'sit', duration: 5000 },
     ]
     let timeoutId
-    let momentHideId
 
     const advance = () => {
       if (pausedRef.current || behaviorRef.current === 'party') {
@@ -363,33 +265,21 @@ function FlowBotMascot() {
       const pick = cycle[stepRef.current % cycle.length]
       stepRef.current += 1
       setBehavior(pick.next)
-
-      if (pick.next === 'look' || (pick.next === 'sit' && Math.random() > 0.35)) {
-        const msg = IDLE_MOMENTS[Math.floor(Math.random() * IDLE_MOMENTS.length)]
-        setBubbleText(msg)
-        setShowBubble(true)
-        clearTimeout(momentHideId)
-        momentHideId = setTimeout(() => setShowBubble(false), 3200)
-      }
-
       timeoutId = setTimeout(advance, pick.duration)
     }
 
     timeoutId = setTimeout(advance, 4200)
-    return () => {
-      clearTimeout(timeoutId)
-      clearTimeout(momentHideId)
-    }
+    return () => clearTimeout(timeoutId)
   }, [hidden])
 
-  // Gentle float-roam left <-> right inside visible zone (10%..83%)
+  // Gentle roam left <-> right inside visible bottom zone
   useEffect(() => {
     if (hidden || paused || behavior !== 'walk') return
     const interval = setInterval(() => {
       setPosX((prev) => {
         const minX = 10
-        const maxX = 83
-        const next = prev + direction * 0.28
+        const maxX = 82
+        const next = prev + direction * 0.25
         if (next >= maxX) {
           setDirection(-1)
           return maxX
@@ -417,7 +307,7 @@ function FlowBotMascot() {
     const id = setInterval(() => {
       setAutoEye(glances[i % glances.length])
       i += 1
-    }, 950)
+    }, 1050)
     return () => clearInterval(id)
   }, [behavior, hidden, paused])
 
@@ -444,11 +334,10 @@ function FlowBotMascot() {
   }, [hidden])
 
   const handleMascotClick = () => {
-    setBubbleText('')
     setTipIndex((i) => (i + 1) % tips.length)
     setShowBubble(true)
     setBehavior('party')
-    setTimeout(() => setBehavior('sit'), 1400)
+    setTimeout(() => setBehavior('sit'), 1200)
   }
 
   if (hidden) {
@@ -458,9 +347,8 @@ function FlowBotMascot() {
         onClick={() => {
           setHidden(false)
           setBehavior('sit')
-          setShowBubble(true)
         }}
-        title="Call Flowy back"
+        title="Show Flowy"
         className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-[#1a1520]/90 px-3 py-1.5 text-[11px] font-semibold text-amber-200 shadow-lg backdrop-blur transition-transform hover:scale-105"
       >
         <Sparkles className="h-3.5 w-3.5 text-amber-300" />
@@ -469,7 +357,7 @@ function FlowBotMascot() {
     )
   }
 
-  const nearRightEdge = posX > 62
+  const nearRightEdge = posX > 60
   const nearLeftEdge = posX < 20
   const eyeOffset = paused || behavior === 'walk' || behavior === 'party' ? cursorEye : autoEye
   const mood = paused && behavior === 'sleep' ? 'look' : behavior
@@ -477,20 +365,18 @@ function FlowBotMascot() {
   const motionClass =
     mood === 'party'
       ? 'mascot-hop'
-      : mood === 'sit'
+      : mood === 'sit' || mood === 'sleep'
         ? 'mascot-breathe'
         : mood === 'look'
           ? 'mascot-tilt'
-          : mood === 'sleep'
-            ? 'mascot-breathe'
-            : paused
-              ? 'mascot-wiggle'
-              : 'mascot-bob'
+          : paused
+            ? 'mascot-wiggle'
+            : 'mascot-bob'
 
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-3 z-40"
-      aria-label="Flowy cute cartoon buddy"
+      aria-label="Flowy assistant mascot"
     >
       <div
         ref={mascotRef}
@@ -504,7 +390,7 @@ function FlowBotMascot() {
       >
         {showBubble && (
           <div
-            className={`mascot-bubble relative mb-1.5 w-52 rounded-2xl border-2 border-amber-400/70 bg-[#1c1624]/95 px-3.5 py-2 text-[11px] leading-snug text-amber-50 shadow-xl shadow-amber-950/60 backdrop-blur-md ${
+            className={`mascot-bubble relative mb-2 w-56 rounded-2xl border border-amber-400/50 bg-[#181524]/95 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-50 shadow-xl shadow-black/60 backdrop-blur-md ${
               nearRightEdge ? '-translate-x-12' : nearLeftEdge ? 'translate-x-12' : ''
             }`}
           >
@@ -514,12 +400,12 @@ function FlowBotMascot() {
                 e.stopPropagation()
                 setShowBubble(false)
               }}
-              aria-label="Close bubble"
+              aria-label="Close tip"
               className="absolute right-1.5 top-1.5 rounded-full p-0.5 text-zinc-400 hover:bg-white/10 hover:text-white"
             >
               <X className="h-3 w-3" />
             </button>
-            <p className="pr-4 font-semibold">{displayTip}</p>
+            <p className="pr-4 font-medium">{displayTip}</p>
           </div>
         )}
 
@@ -539,11 +425,12 @@ function FlowBotMascot() {
           <button
             type="button"
             onClick={handleMascotClick}
-            aria-label="Play with Flowy"
+            title="Click for a quick tip"
+            aria-label="Click Flowy for a quick tip"
             className={`cursor-pointer focus:outline-none ${motionClass}`}
           >
             <CuteCubeBuddy
-              size={82}
+              size={106}
               eyeOffset={eyeOffset}
               mood={mood}
               flip={mood === 'walk' ? direction : 1}
@@ -551,8 +438,8 @@ function FlowBotMascot() {
           </button>
 
           <div
-            className={`-mt-1 h-2.5 rounded-full bg-amber-500/40 blur-[3px] transition-all ${
-              mood === 'sit' ? 'w-14 opacity-60' : 'mascot-shadow w-12'
+            className={`-mt-1.5 h-2.5 rounded-full bg-amber-500/35 blur-[4px] transition-all ${
+              mood === 'sit' ? 'w-16 opacity-60' : 'mascot-shadow w-14'
             }`}
           />
         </div>

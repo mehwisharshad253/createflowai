@@ -159,7 +159,7 @@ function LiveDemoStage() {
           <div className="flex items-center gap-3">
             <div className={phase === 'done' ? 'mascot-hop' : 'mascot-bob'}>
               <CuteCubeBuddy
-                size={68}
+                size={82}
                 mood={buddyMood}
                 eyeOffset={
                   phase === 'typing'
