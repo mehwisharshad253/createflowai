@@ -14,77 +14,80 @@ import {
   Repeat2,
   ChevronDown,
   ShoppingBag,
-  Users,
-  Clapperboard,
+  Store,
+  TrendingUp,
   Zap,
+  Mail,
+  Users,
 } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
+import { SITE_CONFIG } from '../config/site'
 
 const highlights = [
   {
     icon: Mic2,
-    title: 'Brand Voice Memory',
-    desc: 'Save your language (English, Roman Urdu, Urdu), niche, tone, and CTA once. Every AI tool writes in your exact voice automatically.',
+    title: 'Store Brand Voice Memory',
+    desc: 'Save your eBay/Shopify store niche, audience, language (English, Roman Urdu, Urdu), and CTA once. Every post matches your store automatically.',
     accent: 'bg-violet-500/15 text-violet-300 border-violet-500/25',
   },
   {
     icon: Rocket,
-    title: '1-Click Campaign Kit',
-    desc: 'Turn one topic or product into 5 viral titles, thumbnail text, a 60s video script, Instagram caption, X thread, and LinkedIn post.',
+    title: '1-Click Product Launch Kit',
+    desc: 'Enter one product or seller topic — get 5 buyer-focused titles, thumbnail text, a 60s ad script, Instagram caption, X thread, and LinkedIn post.',
     accent: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/25',
   },
   {
     icon: KanbanSquare,
-    title: 'Pipeline & Content Calendar',
-    desc: 'Move every asset from Idea → Drafting → Ready → Posted on a Kanban board or monthly calendar with one-click scheduling.',
+    title: 'Seller Pipeline & Calendar',
+    desc: 'Organize product promos from Idea → Drafting → Ready → Posted on a Kanban board or monthly calendar so your store stays active daily.',
     accent: 'bg-sky-500/15 text-sky-300 border-sky-500/25',
   },
 ]
 
 const comparison = [
-  ['Remembers your Brand Voice & language', false, true],
-  ['1-click 6-asset Campaign Kit (structured cards)', false, true],
-  ['Native Roman Urdu & English creator mode', false, true],
-  ['Kanban Pipeline + Monthly Content Calendar', false, true],
+  ['Remembers your store niche, tone & CTA', false, true],
+  ['1-click 6-asset Product Launch Kit', false, true],
+  ['English & Roman Urdu seller content mode', false, true],
+  ['Kanban Pipeline + Monthly Promo Calendar', false, true],
   ['Automatic AI fallback on API spikes', false, true],
-  ['Content Readiness Score (Hook, CTA, Speak time)', false, true],
-  ['Searchable MongoDB history library', false, true],
+  ['Readiness Score (Hook, CTA, Speak time)', false, true],
+  ['Searchable MongoDB library for listings & ads', false, true],
 ]
 
 const useCases = [
   {
-    icon: Clapperboard,
-    title: 'YouTube & TikTok Creators',
-    desc: 'Plan weekly Shorts, generate timestamped hooks & thumbnail text, and stay consistent without burnout.',
-  },
-  {
     icon: ShoppingBag,
-    title: 'eBay & E-commerce Sellers',
-    desc: 'Launch products faster with benefit-driven titles, ad scripts, captions, and multi-platform promo kits.',
+    title: 'eBay Resellers & Stores',
+    desc: 'Turn sourcing finds into SEO-friendly angles, short promo scripts, and daily posts that bring more views and clicks.',
   },
   {
-    icon: Users,
-    title: 'Freelancers & Agencies',
-    desc: 'Turn one client brief into a full week of scheduled posts in minutes using saved Brand Voice profiles.',
+    icon: Store,
+    title: 'Shopify & Dropshipping Brands',
+    desc: 'Go from product idea to a complete Reel script, caption, hashtag set, and social launch pack in under 30 seconds.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'E-commerce Freelancers & VAs',
+    desc: 'Manage multiple seller clients using saved Brand Voice profiles, ready-to-post kits, and scheduled promo calendars.',
   },
 ]
 
 const faqs = [
   {
-    q: 'How is CreatorFlow AI different from ChatGPT or Gemini?',
-    a: 'ChatGPT gives you a blank chat box where you rewrite prompts every day. CreatorFlow AI remembers your Brand Voice permanently, generates 6-asset Campaign Kits in one click, scores readiness (hook/CTA/speaking time), and tracks everything in a Kanban Pipeline & Calendar.',
+    q: 'Why use CreatorFlow AI instead of ChatGPT for my eBay or Shopify store?',
+    a: 'ChatGPT forces you to re-explain your store, buyers, and format every single time. CreatorFlow AI remembers your Store Brand Voice permanently, turns 1 product into 6 structured launch assets in one click, scores hook/CTA readiness, and tracks promos on a Pipeline & Calendar.',
   },
   {
-    q: 'Does it really support Roman Urdu?',
-    a: 'Yes! Set your Brand Voice language to Roman Urdu, Urdu, English, or English + Roman Urdu, and every single tool — including all 6 Campaign Kit cards — writes strictly in that style.',
+    q: 'Does it work for both English and Roman Urdu seller audiences?',
+    a: 'Yes! Set your Brand Voice language to English, Roman Urdu, Urdu, or English + Roman Urdu, and every generated kit and caption follows that exact language.',
   },
   {
     q: 'Can I start for free?',
-    a: 'Absolutely. The Free Plan includes 15 AI generations every month, Brand Voice memory, Campaign Kits, the Pipeline board, and the Calendar — no credit card required.',
+    a: 'Yes. The Free Plan includes 15 AI generations per month, Store Brand Voice memory, 1-Click Campaign Kits, the Pipeline board, and the Monthly Calendar — no credit card required.',
   },
   {
-    q: 'Is my data private and saved securely?',
-    a: 'Yes. Accounts use bcrypt-hashed passwords, JWT authentication, rate limiting, and user-scoped MongoDB storage so only you can view your saved content.',
+    q: 'How can I get help or join other sellers?',
+    a: `Email us anytime at ${SITE_CONFIG.supportEmail} or join our Seller Community using the link in the footer below.`,
   },
 ]
 
@@ -147,17 +150,17 @@ function Landing() {
         <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-22">
           <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-200">
             <Sparkles className="h-3.5 w-3.5" />
-            Powered by Gemini AI · Built for Creators, Sellers & Agencies
+            Built for eBay, Shopify &amp; E-commerce Sellers
           </div>
 
           <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">
-            Stop prompting from scratch.{' '}
-            <span className="gradient-text">Ship full content campaigns</span> in one click.
+            Turn 1 product into a{' '}
+            <span className="gradient-text">full promo campaign</span> in one click.
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            One workspace that remembers your Brand Voice, generates 6-asset launch kits in English
-            or Roman Urdu, scores readiness, and manages your entire content calendar.
+            Save your store&apos;s Brand Voice once, generate buyer-ready titles, ad scripts,
+            captions, and threads in seconds, and schedule every product launch on your calendar.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -195,20 +198,20 @@ function Landing() {
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-violet-300">5 Viral Titles</span>
                   <span className="rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[9px] text-fuchsia-200">
-                    Roman Urdu
+                    eBay Seller
                   </span>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-zinc-200">
-                  1. AI se sirf 10 minute mein YouTube Shorts banayein!
+                  1. Stop losing eBay clicks — fix your first 4 title words!
                   <br />
-                  2. Ghanton ka kaam ab 10 minute mein, yeh AI try karo!
+                  2. How to launch your next Shopify product in 10 minutes
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#12121f] p-4">
                 <span className="text-[11px] font-semibold text-amber-300">Thumbnail Text</span>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {['10 MIN SHORTS', 'AI SECRET', 'VIRAL HOOK'].map((t) => (
+                  {['SELL FASTER', 'SEO SECRET', 'HOT PRODUCT'].map((t) => (
                     <span
                       key={t}
                       className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[10px] font-bold text-amber-200"
@@ -221,14 +224,14 @@ function Landing() {
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#12121f] p-4">
-                <span className="text-[11px] font-semibold text-sky-300">Pipeline & Calendar</span>
+                <span className="text-[11px] font-semibold text-sky-300">Pipeline &amp; Calendar</span>
                 <div className="mt-2.5 space-y-1.5 text-[10px]">
                   <div className="flex items-center justify-between rounded-md bg-violet-500/15 px-2 py-1 text-violet-200">
-                    <span>Campaign Kit: eBay Tips</span>
+                    <span>Launch Kit: eBay SEO Guide</span>
                     <span>Ready</span>
                   </div>
                   <div className="flex items-center justify-between rounded-md bg-emerald-500/15 px-2 py-1 text-emerald-200">
-                    <span>60s Viral Script</span>
+                    <span>Shopify Ad Script (60s)</span>
                     <span>Posted</span>
                   </div>
                 </div>
@@ -257,9 +260,9 @@ function Landing() {
         {/* Highlights */}
         <section id="features" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold text-white">Everything creators actually need</h2>
+            <h2 className="text-3xl font-bold text-white">Everything online sellers actually need</h2>
             <p className="mt-2 text-sm text-zinc-400">
-              Built as a complete workflow system — not just another chat window.
+              Built to turn products into daily traffic — not just another blank chat box.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
@@ -436,19 +439,51 @@ function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
-          <p>© {new Date().getFullYear()} CreatorFlow AI. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <Link to="/privacy" className="hover:text-zinc-300">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-zinc-300">
-              Terms of Service
-            </Link>
-            <Link to="/login" className="hover:text-zinc-300">
-              Sign In
-            </Link>
+      <footer className="border-t border-white/10 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-semibold text-white">
+                CreatorFlow <span className="gradient-text">AI</span>
+              </p>
+              <p className="mt-1 text-xs text-zinc-500">
+                AI Content &amp; Product Launch Workspace for eBay, Shopify &amp; E-commerce Sellers.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={SITE_CONFIG.supportMailto}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-zinc-200 transition-colors hover:border-violet-500/40 hover:text-white"
+              >
+                <Mail className="h-3.5 w-3.5 text-violet-400" />
+                {SITE_CONFIG.supportEmail}
+              </a>
+              <a
+                href={SITE_CONFIG.communityHref}
+                target={SITE_CONFIG.communityUrl ? '_blank' : undefined}
+                rel={SITE_CONFIG.communityUrl ? 'noreferrer' : undefined}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/20"
+              >
+                <Users className="h-3.5 w-3.5" />
+                Join {SITE_CONFIG.communityLabel}
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-zinc-500 sm:flex-row">
+            <p>© {new Date().getFullYear()} CreatorFlow AI. All rights reserved.</p>
+            <div className="flex items-center gap-5">
+              <Link to="/privacy" className="hover:text-zinc-300">
+                Privacy Policy
+              </Link>
+              <Link to="/terms" className="hover:text-zinc-300">
+                Terms of Service
+              </Link>
+              <Link to="/login" className="hover:text-zinc-300">
+                Sign In
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

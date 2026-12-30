@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { ShieldCheck, Sparkles, Zap, Lock } from 'lucide-react'
+import { ShieldCheck, Sparkles, Zap, Lock, Mail, Users } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuth } from '../context/useAuth'
 import { changePassword } from '../services/api'
+import { SITE_CONFIG } from '../config/site'
 
 function Settings() {
   const { user } = useAuth()
@@ -89,21 +90,16 @@ function Settings() {
             <div className="flex items-center gap-2.5">
               <Sparkles className="h-4 w-4 shrink-0 text-fuchsia-300" />
               <p className="text-xs text-zinc-300">
-                Need 500 generations/month? Stripe / LemonSqueezy checkout can be wired here for{' '}
+                Need 500 generations/month? Reach out to upgrade your store to the{' '}
                 <strong className="text-white">Pro Plan ($15/mo)</strong>.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                toast.info(
-                  'Connect Stripe or LemonSqueezy webhook in backend to enable live Pro checkout!'
-                )
-              }
+            <a
+              href={SITE_CONFIG.supportMailto}
               className="btn-gradient shrink-0 rounded-xl px-4 py-2 text-xs font-semibold text-white"
             >
-              Upgrade to Pro
-            </button>
+              Request Pro Access
+            </a>
           </div>
         )}
       </div>
@@ -168,6 +164,34 @@ function Settings() {
           </button>
         </div>
       </form>
+
+      {/* Support & Community */}
+      <div className="glass-card flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="text-base font-semibold text-white">Support &amp; Seller Community</h2>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            Need help with your account or want to connect with other eBay &amp; Shopify sellers?
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a
+            href={SITE_CONFIG.supportMailto}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-zinc-200 hover:bg-white/10"
+          >
+            <Mail className="h-3.5 w-3.5 text-violet-400" />
+            Email Support
+          </a>
+          <a
+            href={SITE_CONFIG.communityHref}
+            target={SITE_CONFIG.communityUrl ? '_blank' : undefined}
+            rel={SITE_CONFIG.communityUrl ? 'noreferrer' : undefined}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-200 hover:bg-emerald-500/20"
+          >
+            <Users className="h-3.5 w-3.5" />
+            Join {SITE_CONFIG.communityLabel}
+          </a>
+        </div>
+      </div>
     </div>
   )
 }
