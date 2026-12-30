@@ -4,6 +4,7 @@ import 'react-toastify/dist/ReactToastify.css'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import ErrorBoundary from './components/ErrorBoundary'
+import FlowBotMascot from './components/FlowBotMascot'
 import DashboardLayout from './layouts/DashboardLayout'
 import Landing from './pages/Landing'
 import Privacy from './pages/Privacy'
@@ -50,6 +51,7 @@ function App() {
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <FlowBotMascot />
           <ToastContainer position="bottom-right" theme="dark" />
         </BrowserRouter>
       </AuthProvider>
