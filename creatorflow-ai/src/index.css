@@ -166,6 +166,93 @@ body {
   animation: bubble-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.arm-cheer-left {
+  transform-origin: 26px 64px;
+  animation: arm-cheer-left 1.4s ease-in-out infinite;
+}
+
+.arm-cheer-right {
+  transform-origin: 84px 64px;
+  animation: arm-cheer-right 1.4s ease-in-out infinite;
+}
+
+.star-pop {
+  animation: star-pop 1.8s ease-in-out infinite;
+}
+
+.star-pop-delayed {
+  animation: star-pop 1.8s ease-in-out infinite;
+  animation-delay: -0.9s;
+}
+
+.card-pop-in {
+  animation: card-pop-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #fde047;
+  animation: caret-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes arm-cheer-left {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes arm-cheer-right {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes star-pop {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.22) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+@keyframes card-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes text-shimmer {
   0% {
     background-position: 0% center;

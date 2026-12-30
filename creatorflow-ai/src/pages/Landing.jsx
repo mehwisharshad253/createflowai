@@ -16,7 +16,6 @@ import {
   ShoppingBag,
   Store,
   TrendingUp,
-  Zap,
   Mail,
   Users,
   ShieldCheck,
@@ -25,6 +24,7 @@ import {
 import { useAuth } from '../context/useAuth'
 import { SITE_CONFIG } from '../config/site'
 import Reveal from '../components/Reveal'
+import LiveDemoStage from '../components/LiveDemoStage'
 
 const highlights = [
   {
@@ -222,69 +222,8 @@ function Landing() {
             </Link>
           </div>
 
-          {/* Interactive Floating Product Preview Window */}
-          <div
-            className="animate-fade-up animate-float-slow mx-auto mt-14 max-w-5xl rounded-2xl border border-violet-500/30 bg-[#0d0d16]/90 p-2 shadow-2xl shadow-violet-950/70 backdrop-blur-xl"
-            style={{ animationDelay: '320ms' }}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
-                <span className="ml-2 text-[11px] text-zinc-500">creatorflow-ai / campaign-kit</span>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-300">
-                <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
-                <Zap className="h-2.5 w-2.5" /> Gemini Live
-              </span>
-            </div>
-
-            <div className="grid gap-3 p-4 text-left md:grid-cols-3">
-              <div className="rounded-xl border border-white/10 bg-[#12121f] p-4 transition-colors hover:border-violet-500/40">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-violet-300">5 Viral Titles</span>
-                  <span className="rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[9px] text-fuchsia-200">
-                    eBay Seller
-                  </span>
-                </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-zinc-200">
-                  1. Stop losing eBay clicks — fix your first 4 title words!
-                  <br />
-                  2. How to launch your next Shopify product in 10 minutes
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-[#12121f] p-4 transition-colors hover:border-amber-500/40">
-                <span className="text-[11px] font-semibold text-amber-300">Thumbnail Text</span>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {['SELL FASTER', 'SEO SECRET', 'HOT PRODUCT'].map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[10px] font-bold text-amber-200"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-3 text-[10px] text-emerald-300">✓ Readiness Score 94/100</p>
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-[#12121f] p-4 transition-colors hover:border-sky-500/40">
-                <span className="text-[11px] font-semibold text-sky-300">Pipeline &amp; Calendar</span>
-                <div className="mt-2.5 space-y-1.5 text-[10px]">
-                  <div className="flex items-center justify-between rounded-md bg-violet-500/15 px-2 py-1 text-violet-200">
-                    <span>Launch Kit: eBay SEO Guide</span>
-                    <span>Ready</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-md bg-emerald-500/15 px-2 py-1 text-emerald-200">
-                    <span>Shopify Ad Script (60s)</span>
-                    <span>Posted</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* Live Funny Auto-Playing Dashboard Demo */}
+          <LiveDemoStage />
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             {[
