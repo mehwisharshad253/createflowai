@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '../components/Sidebar'
 import Navbar from '../components/Navbar'
 import CommandPalette from '../components/CommandPalette'
 
 function DashboardLayout() {
+  const { pathname } = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
 
@@ -28,8 +29,10 @@ function DashboardLayout() {
           onMenuClick={() => setSidebarOpen(true)}
           onOpenCommand={() => setCommandOpen(true)}
         />
-        <main className="flex-1 p-4 lg:p-6">
-          <Outlet />
+        <main className="flex-1 p-4 pb-24 lg:p-6 lg:pb-24">
+          <div key={pathname} className="page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
 

@@ -5,9 +5,9 @@ import { Sparkles, X } from 'lucide-react'
 const TIPS_BY_ROUTE = {
   '/': [
     'Oye hoye! 1 product daalo, 6 ads free pao! 🥺✨',
-    'Hehe main idher hi betha hoon — Live Demo dekho! 💛',
+    'Hehe main idher hi hoon — Live Demo dekho! 💛',
     'eBay ya Shopify store? Chal saath mil kar grow karein! 🚀',
-    'ChatGPT se bore ho gaye? Mujhe click karo magic dekho! 😂',
+    'Scroll neeche karo, poori site magic dikhayegi! ✨',
   ],
   '/dashboard': [
     'Shabash seller ji! Aaj kya launch karna hai? 💖',
@@ -43,11 +43,11 @@ const IDLE_MOMENTS = [
 ]
 
 /**
- * Extra-cute glossy golden-yellow rounded-cube cartoon buddy.
+ * Pure floating glossy golden-yellow cube buddy — closed cute mouth, no arms or feet!
  * Supports moods: 'happy' | 'thinking' | 'party' | 'sit' | 'look' | 'sleep'
  */
 export function CuteCubeBuddy({
-  size = 86,
+  size = 82,
   eyeOffset = { x: 0, y: 0 },
   mood = 'happy',
   flip = 1,
@@ -68,7 +68,7 @@ export function CuteCubeBuddy({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 120 116"
+      viewBox="0 0 112 108"
       className="drop-shadow-[0_12px_24px_rgba(245,158,11,0.48)]"
       style={{ transform: `scaleX(${flip})`, transition: 'transform 0.3s ease' }}
     >
@@ -87,26 +87,26 @@ export function CuteCubeBuddy({
       {/* Ambient tiny floating sparkles */}
       <path
         className="star-pop"
-        d="M15 24 L17.4 29.2 L22.6 31.6 L17.4 34 L15 39.2 L12.6 34 L7.4 31.6 L12.6 29.2 Z"
+        d="M12 22 L14.4 27.2 L19.6 29.6 L14.4 32 L12 37.2 L9.6 32 L4.4 29.6 L9.6 27.2 Z"
         fill="#fde047"
       />
       <path
         className="star-pop-delayed"
-        d="M104 20 L106 24 L110 26 L106 28 L104 32 L102 28 L98 26 L102 24 Z"
+        d="M99 18 L101 22 L105 24 L101 26 L99 30 L97 26 L93 24 L97 22 Z"
         fill="#fb923c"
       />
 
-      {/* Floating pink hearts during happy/party/sit moments */}
+      {/* Floating pink hearts during party / chill sit moments */}
       {(isParty || isSitting) && (
         <>
           <path
             className="heart-float"
-            d="M25 14 C22 10 16 12 18 17 C19.5 20 25 23 25 23 C25 23 30.5 20 32 17 C34 12 28 10 25 14 Z"
+            d="M22 14 C19 10 13 12 15 17 C16.5 20 22 23 22 23 C22 23 27.5 20 29 17 C31 12 25 10 22 14 Z"
             fill="#fb7185"
           />
           <path
             className="heart-float-delayed"
-            d="M95 16 C92.5 13 88 14.5 89.5 18.5 C90.7 21 95 23.5 95 23.5 C95 23.5 99.3 21 100.5 18.5 C102 14.5 97.5 13 95 16 Z"
+            d="M90 15 C87.5 12 83 13.5 84.5 17.5 C85.7 20 90 22.5 90 22.5 C90 22.5 94.3 20 95.5 17.5 C97 13.5 92.5 12 90 15 Z"
             fill="#f472b6"
           />
         </>
@@ -115,12 +115,12 @@ export function CuteCubeBuddy({
       {/* Cozy floating zZz while sleeping */}
       {isSleep && (
         <g fill="#fde68a" fontWeight="800" fontFamily="Inter, sans-serif">
-          <text x="86" y="24" fontSize="12" className="zzz-float">
+          <text x="82" y="22" fontSize="12" className="zzz-float">
             z
           </text>
           <text
-            x="96"
-            y="14"
+            x="92"
+            y="12"
             fontSize="15"
             className="zzz-float"
             style={{ animationDelay: '0.7s' }}
@@ -130,73 +130,13 @@ export function CuteCubeBuddy({
         </g>
       )}
 
-      {/* Feet: tucked cute forward when sitting, bouncing under when standing */}
-      {isSitting ? (
-        <g>
-          <ellipse cx="42" cy="98" rx="12" ry="7" fill="#fbbf24" stroke="#5b2606" strokeWidth="3.3" />
-          <ellipse cx="78" cy="98" rx="12" ry="7" fill="#fbbf24" stroke="#5b2606" strokeWidth="3.3" />
-          <ellipse cx="42" cy="99" rx="5.5" ry="3.2" fill="#fb923c" opacity="0.65" />
-          <ellipse cx="78" cy="99" rx="5.5" ry="3.2" fill="#fb923c" opacity="0.65" />
-        </g>
-      ) : (
-        <g>
-          <ellipse cx="46" cy="103" rx="10" ry="6.2" fill="#d97706" stroke="#5b2606" strokeWidth="3.2" />
-          <ellipse cx="74" cy="103" rx="10" ry="6.2" fill="#d97706" stroke="#5b2606" strokeWidth="3.2" />
-        </g>
-      )}
-
-      {/* Arms: relaxed cozy lap when sitting, excited open waving arms otherwise */}
-      {isSitting ? (
-        <g>
-          <path
-            d="M28 65 Q17 72 23 82 Q28 86 35 79"
-            fill="#fde047"
-            stroke="#5b2606"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M92 65 Q103 72 97 82 Q92 86 85 79"
-            fill="#fde047"
-            stroke="#5b2606"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </g>
-      ) : (
-        <>
-          <g className={mood === 'thinking' || isSleep ? '' : 'arm-cheer-left'}>
-            <path
-              d="M28 61 Q13 53 9 43 Q7 37 13 38 Q17 39 18 45 Q15 36 20 37 Q25 39 23 47 Q22 41 27 43 Q29 49 32 55"
-              fill="#fde047"
-              stroke="#5b2606"
-              strokeWidth="3.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
-          <g className={mood === 'thinking' || isSleep ? '' : 'arm-cheer-right'}>
-            <path
-              d="M92 61 Q107 53 111 43 Q113 37 107 38 Q103 39 102 45 Q105 36 100 37 Q95 39 97 47 Q98 41 93 43 Q91 49 88 55"
-              fill="#fde047"
-              stroke="#5b2606"
-              strokeWidth="3.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
-        </>
-      )}
-
-      {/* 3D rounded cube outer depth */}
+      {/* 3D rounded cube outer depth (pure floating body — no arms or feet) */}
       <rect
-        x="23"
-        y={isSitting ? 22 : 18}
-        width="74"
-        height="79"
-        rx="28"
+        x="18"
+        y={isSitting ? 22 : 16}
+        width="76"
+        height="78"
+        rx="29"
         fill={`url(#${sideId})`}
         stroke="#5b2606"
         strokeWidth="4"
@@ -204,40 +144,40 @@ export function CuteCubeBuddy({
 
       {/* Sunny glossy front face */}
       <rect
-        x="28"
-        y={isSitting ? 24 : 20}
-        width="66"
-        height="73"
-        rx="24"
+        x="23"
+        y={isSitting ? 24 : 18}
+        width="68"
+        height="72"
+        rx="25"
         fill={`url(#${frontId})`}
         stroke="#5b2606"
         strokeWidth="3.2"
       />
 
-      {/* Extra glossy candy highlights */}
+      {/* Glossy jelly highlights */}
       <path
-        d={isSitting ? 'M41 34 Q56 27 74 33' : 'M41 30 Q56 23 74 29'}
+        d={isSitting ? 'M36 34 Q52 27 70 33' : 'M36 28 Q52 21 70 27'}
         fill="none"
         stroke="#ffffff"
         strokeWidth="4.8"
         strokeLinecap="round"
         opacity="0.78"
       />
-      <ellipse cx="83" cy={isSitting ? 46 : 42} rx="3.6" ry="7.8" fill="#ffffff" opacity="0.7" />
-      <circle cx="83" cy={isSitting ? 58 : 54} r="2.7" fill="#ffffff" opacity="0.65" />
+      <ellipse cx="80" cy={isSitting ? 46 : 40} rx="3.6" ry="7.8" fill="#ffffff" opacity="0.7" />
+      <circle cx="80" cy={isSitting ? 58 : 52} r="2.7" fill="#ffffff" opacity="0.65" />
 
-      {/* Super cute big expressive eyes */}
+      {/* Big sparkling kawaii eyes */}
       {isSleep ? (
         <g>
           <path
-            d="M39 56 Q48 62 57 56"
+            d="M35 56 Q44 62 53 56"
             fill="none"
             stroke="#5b2606"
             strokeWidth="3.6"
             strokeLinecap="round"
           />
           <path
-            d="M65 56 Q74 62 83 56"
+            d="M61 56 Q70 62 79 56"
             fill="none"
             stroke="#5b2606"
             strokeWidth="3.6"
@@ -246,75 +186,74 @@ export function CuteCubeBuddy({
         </g>
       ) : (
         <g className={isLook ? '' : 'mascot-blink'}>
-          {/* Left big kawaii eye */}
+          {/* Left big eye */}
           <ellipse
-            cx="48"
-            cy={isSitting ? 55 : 51}
-            rx="12.4"
-            ry="14.4"
+            cx="44"
+            cy={isSitting ? 56 : 50}
+            rx="12.6"
+            ry="14.6"
             fill="#ffffff"
             stroke="#5b2606"
             strokeWidth="3"
           />
           <ellipse
-            cx={49 + eyeShiftX}
-            cy={(isSitting ? 56 : 52) + eyeShiftY}
-            rx="6.8"
-            ry="8.2"
+            cx={45 + eyeShiftX}
+            cy={(isSitting ? 57 : 51) + eyeShiftY}
+            rx="7"
+            ry="8.4"
             fill="#1f1410"
           />
-          {/* Triple anime/kawaii eye sparkles */}
           <circle
-            cx={46.2 + eyeShiftX}
-            cy={(isSitting ? 51.8 : 47.8) + eyeShiftY}
-            r="3.1"
+            cx={42.2 + eyeShiftX}
+            cy={(isSitting ? 52.8 : 46.8) + eyeShiftY}
+            r="3.2"
             fill="#ffffff"
           />
           <circle
-            cx={51.8 + eyeShiftX}
-            cy={(isSitting ? 59.5 : 55.5) + eyeShiftY}
+            cx={47.8 + eyeShiftX}
+            cy={(isSitting ? 60.5 : 54.5) + eyeShiftY}
             r="1.7"
             fill="#ffffff"
           />
           <circle
-            cx={45.2 + eyeShiftX}
-            cy={(isSitting ? 57.5 : 53.5) + eyeShiftY}
+            cx={41.2 + eyeShiftX}
+            cy={(isSitting ? 58.5 : 52.5) + eyeShiftY}
             r="1.1"
             fill="#fde047"
           />
 
-          {/* Right big kawaii eye */}
+          {/* Right big eye */}
           <ellipse
-            cx="73"
-            cy={isSitting ? 55 : 51}
-            rx="12.4"
-            ry="14.4"
+            cx="70"
+            cy={isSitting ? 56 : 50}
+            rx="12.6"
+            ry="14.6"
             fill="#ffffff"
             stroke="#5b2606"
             strokeWidth="3"
           />
           <ellipse
-            cx={72 + eyeShiftX}
-            cy={(isSitting ? 56 : 52) + eyeShiftY}
-            rx="6.8"
-            ry="8.2"
+            cx={69 + eyeShiftX}
+            cy={(isSitting ? 57 : 51) + eyeShiftY}
+            rx="7"
+            ry="8.4"
             fill="#1f1410"
           />
           <circle
-            cx={69.2 + eyeShiftX}
-            cy={(isSitting ? 51.8 : 47.8) + eyeShiftY}
-            r="3.1"
+            cx={66.2 + eyeShiftX}
+            cy={(isSitting ? 52.8 : 46.8) + eyeShiftY}
+            r="3.2"
             fill="#ffffff"
           />
           <circle
-            cx={74.8 + eyeShiftX}
-            cy={(isSitting ? 59.5 : 55.5) + eyeShiftY}
+            cx={71.8 + eyeShiftX}
+            cy={(isSitting ? 60.5 : 54.5) + eyeShiftY}
             r="1.7"
             fill="#ffffff"
           />
           <circle
-            cx={68.2 + eyeShiftX}
-            cy={(isSitting ? 57.5 : 53.5) + eyeShiftY}
+            cx={65.2 + eyeShiftX}
+            cy={(isSitting ? 58.5 : 52.5) + eyeShiftY}
             r="1.1"
             fill="#fde047"
           />
@@ -322,52 +261,44 @@ export function CuteCubeBuddy({
       )}
 
       {/* Extra-cute rosy coral blush with little shine */}
-      <ellipse cx="38" cy={isSitting ? 72 : 68} rx="7.2" ry="4" fill="#fb7185" opacity="0.9" />
-      <ellipse cx="83" cy={isSitting ? 72 : 68} rx="7.2" ry="4" fill="#fb7185" opacity="0.9" />
-      <circle cx="35.5" cy={isSitting ? 70.8 : 66.8} r="1.4" fill="#fff1f2" opacity="0.85" />
-      <circle cx="80.5" cy={isSitting ? 70.8 : 66.8} r="1.4" fill="#fff1f2" opacity="0.85" />
+      <ellipse cx="34" cy={isSitting ? 73 : 67} rx="7.2" ry="4" fill="#fb7185" opacity="0.9" />
+      <ellipse cx="80" cy={isSitting ? 73 : 67} rx="7.2" ry="4" fill="#fb7185" opacity="0.9" />
+      <circle cx="31.5" cy={isSitting ? 71.8 : 65.8} r="1.4" fill="#fff1f2" opacity="0.85" />
+      <circle cx="77.5" cy={isSitting ? 71.8 : 65.8} r="1.4" fill="#fff1f2" opacity="0.85" />
 
-      {/* Mouth expression by mood */}
+      {/* Always closed cute smile */}
       {isSleep ? (
-        <ellipse cx="60.5" cy="76" rx="4.2" ry="3.2" fill="#fb7185" stroke="#5b2606" strokeWidth="2.4" />
-      ) : isLook ? (
         <path
-          d="M54 71 Q57.5 75.5 60.5 71 Q63.5 75.5 67 71"
+          d="M52 74 Q57 78 62 74"
           fill="none"
           stroke="#5b2606"
           strokeWidth="3"
           strokeLinecap="round"
         />
+      ) : isLook ? (
+        <path
+          d="M50 71 Q53.5 75.5 57 71 Q60.5 75.5 64 71"
+          fill="none"
+          stroke="#5b2606"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      ) : isParty ? (
+        <path
+          d="M49 69 Q57 78 65 69"
+          fill="none"
+          stroke="#5b2606"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
       ) : (
-        <g>
-          <path
-            d={
-              isSitting
-                ? 'M50 70 Q60.5 72.5 71 70 Q70 86 60.5 86 Q51 86 50 70 Z'
-                : 'M49 66 Q60.5 69 72 66 Q71 85 60.5 85 Q50 85 49 66 Z'
-            }
-            fill="#5b2606"
-            stroke="#5b2606"
-            strokeWidth="2.3"
-            strokeLinejoin="round"
-          />
-          <rect
-            x="56.5"
-            y={isSitting ? 71.2 : 67.2}
-            width="8"
-            height="5.8"
-            rx="2"
-            fill="#ffffff"
-          />
-          <path
-            d={
-              isSitting
-                ? 'M54 80 Q60.5 75.5 67 80 Q64.5 85.2 60.5 85.2 Q56.5 85.2 54 80 Z'
-                : 'M53 78 Q60.5 73 68 78 Q65 84.2 60.5 84.2 Q56 84.2 53 78 Z'
-            }
-            fill="#fb7185"
-          />
-        </g>
+        <path
+          d={isSitting ? 'M51 74 Q57 79.5 63 74' : 'M50 69 Q57 75.5 64 69'}
+          fill="none"
+          stroke="#5b2606"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
       )}
     </svg>
   )
@@ -376,10 +307,9 @@ export function CuteCubeBuddy({
 function FlowBotMascot() {
   const { pathname } = useLocation()
   const [hidden, setHidden] = useState(false)
-  // Keep Flowy mostly in cute front-of-user spots (right side / center-right / left side)
   const [posX, setPosX] = useState(78)
   const [direction, setDirection] = useState(-1)
-  const [behavior, setBehavior] = useState('sit') // 'walk' | 'sit' | 'look' | 'sleep' | 'party'
+  const [behavior, setBehavior] = useState('sit')
   const [paused, setPaused] = useState(false)
   const [showBubble, setShowBubble] = useState(true)
   const [bubbleText, setBubbleText] = useState('')
@@ -399,13 +329,12 @@ function FlowBotMascot() {
   const tips = useMemo(() => TIPS_BY_ROUTE[pathname] || TIPS_BY_ROUTE.default, [pathname])
   const displayTip = bubbleText || tips[tipIndex % tips.length]
 
-  // Gentle auto-hide of initial welcome bubble after 6s
   useEffect(() => {
     const timer = setTimeout(() => setShowBubble(false), 6500)
     return () => clearTimeout(timer)
   }, [])
 
-  // Autonomous cute personality loop: walk -> look around -> sit cozy -> walk -> quick nap -> sit!
+  // Autonomous cute personality loop: walk -> look -> sit cozy -> walk -> quick nap -> sit
   useEffect(() => {
     if (hidden) return
     if (
@@ -453,7 +382,7 @@ function FlowBotMascot() {
     }
   }, [hidden])
 
-  // Roam smoothly only during 'walk' behavior (stays nicely visible inside 10%..84%)
+  // Gentle float-roam left <-> right inside visible zone (10%..83%)
   useEffect(() => {
     if (hidden || paused || behavior !== 'walk') return
     const interval = setInterval(() => {
@@ -475,14 +404,14 @@ function FlowBotMascot() {
     return () => clearInterval(interval)
   }, [behavior, direction, hidden, paused])
 
-  // Cute automatic eye glances when looking around or sitting
+  // Cute eye glances while sitting / looking
   useEffect(() => {
     if (hidden || paused || (behavior !== 'look' && behavior !== 'sit')) return
     const glances = [
-      { x: 0, y: -1.5 }, // up at user
-      { x: -3.2, y: 0.4 }, // peek left
-      { x: 3.2, y: 0.4 }, // peek right
-      { x: 0, y: 0 }, // center smile
+      { x: 0, y: -1.5 },
+      { x: -3.2, y: 0.4 },
+      { x: 3.2, y: 0.4 },
+      { x: 0, y: 0 },
     ]
     let i = 0
     const id = setInterval(() => {
@@ -614,7 +543,7 @@ function FlowBotMascot() {
             className={`cursor-pointer focus:outline-none ${motionClass}`}
           >
             <CuteCubeBuddy
-              size={86}
+              size={82}
               eyeOffset={eyeOffset}
               mood={mood}
               flip={mood === 'walk' ? direction : 1}
@@ -622,8 +551,8 @@ function FlowBotMascot() {
           </button>
 
           <div
-            className={`-mt-1.5 h-2.5 rounded-full bg-amber-500/40 blur-[3px] transition-all ${
-              mood === 'sit' ? 'w-16 opacity-60' : 'mascot-shadow w-14'
+            className={`-mt-1 h-2.5 rounded-full bg-amber-500/40 blur-[3px] transition-all ${
+              mood === 'sit' ? 'w-14 opacity-60' : 'mascot-shadow w-12'
             }`}
           />
         </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import {
   Rocket,
@@ -110,19 +110,61 @@ const faqs = [
 function Landing() {
   const { user, loading } = useAuth()
   const [openFaq, setOpenFaq] = useState(0)
+  const [scrollY, setScrollY] = useState(0)
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
+    let raf = 0
+    const onScroll = () => {
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0
+          setScrollY(Math.min(1200, window.scrollY || 0))
+        })
+      }
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
 
   if (!loading && user) {
     return <Navigate to="/dashboard" replace />
   }
 
+  const heroShift = scrollY * 0.14
+  const heroFade = Math.max(0.28, 1 - scrollY / 900)
+  const stageScale = Math.min(1.03, 0.985 + scrollY * 0.00012)
+  const stageShift = Math.max(-28, -scrollY * 0.05)
+
   return (
     <div className="relative min-h-screen overflow-hidden text-white">
-      {/* Ambient floating aurora orbs + subtle grid */}
+      {/* Scroll-reactive ambient aurora orbs + subtle grid */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="bg-grid-subtle absolute inset-0" />
-        <div className="aurora-orb -top-24 left-[12%] h-[420px] w-[420px] bg-violet-600/60" />
-        <div className="aurora-orb aurora-orb-delayed top-[18%] right-[8%] h-[380px] w-[380px] bg-fuchsia-600/45" />
-        <div className="aurora-orb bottom-[8%] left-[35%] h-[320px] w-[320px] bg-indigo-600/35" />
+        <div
+          className="bg-grid-subtle absolute inset-0"
+          style={{ transform: `translate3d(0, ${scrollY * 0.08}px, 0)` }}
+        />
+        <div
+          className="aurora-orb -top-24 left-[12%] h-[420px] w-[420px] bg-violet-600/60"
+          style={{ transform: `translate3d(${scrollY * 0.05}px, ${scrollY * 0.18}px, 0)` }}
+        />
+        <div
+          className="aurora-orb aurora-orb-delayed top-[18%] right-[8%] h-[380px] w-[380px] bg-fuchsia-600/45"
+          style={{ transform: `translate3d(${-scrollY * 0.06}px, ${scrollY * 0.12}px, 0)` }}
+        />
+        <div
+          className="aurora-orb bottom-[8%] left-[35%] h-[320px] w-[320px] bg-indigo-600/35"
+          style={{ transform: `translate3d(0, ${-scrollY * 0.08}px, 0)` }}
+        />
       </div>
 
       <header className="sticky top-0 z-20 border-b border-white/10 bg-[#09090f]/75 backdrop-blur-xl">
@@ -182,48 +224,58 @@ function Landing() {
             No Card Needed
           </div>
 
-          <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-200 shadow-lg shadow-violet-950/40">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-fuchsia-300" />
-            Built for eBay, Shopify &amp; E-commerce Sellers
-          </div>
-
-          <h1
-            className="animate-fade-up mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl"
-            style={{ animationDelay: '90ms' }}
-          >
-            Turn 1 product into a{' '}
-            <span className="gradient-text">full promo campaign</span> in one click.
-          </h1>
-
-          <p
-            className="animate-fade-up mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
-            style={{ animationDelay: '160ms' }}
-          >
-            Save your store&apos;s Brand Voice once, generate buyer-ready titles, ad scripts,
-            captions, and threads in seconds, and schedule every product launch on your calendar.
-          </p>
-
           <div
-            className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: '240ms' }}
+            className="will-change-transform"
+            style={{ transform: `translate3d(0, ${heroShift}px, 0)`, opacity: heroFade }}
           >
-            <Link
-              to="/register"
-              className="btn-gradient inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white"
+            <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-violet-200 shadow-lg shadow-violet-950/40">
+              <Sparkles className="h-3.5 w-3.5 animate-pulse text-fuchsia-300" />
+              Built for eBay, Shopify &amp; E-commerce Sellers
+            </div>
+
+            <h1
+              className="animate-fade-up mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl"
+              style={{ animationDelay: '90ms' }}
             >
-              Create Free Workspace
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-200 transition-all hover:-translate-y-0.5 hover:border-violet-400/40 hover:bg-white/10"
+              Turn 1 product into a{' '}
+              <span className="gradient-text">full promo campaign</span> in one click.
+            </h1>
+
+            <p
+              className="animate-fade-up mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+              style={{ animationDelay: '160ms' }}
             >
-              Try Live Demo
-            </Link>
+              Save your store&apos;s Brand Voice once, generate buyer-ready titles, ad scripts,
+              captions, and threads in seconds, and schedule every product launch on your calendar.
+            </p>
+
+            <div
+              className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
+              style={{ animationDelay: '240ms' }}
+            >
+              <Link
+                to="/register"
+                className="btn-gradient inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white"
+              >
+                Create Free Workspace
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-200 transition-all hover:-translate-y-0.5 hover:border-violet-400/40 hover:bg-white/10"
+              >
+                Try Live Demo
+              </Link>
+            </div>
           </div>
 
-          {/* Live Funny Auto-Playing Dashboard Demo */}
-          <LiveDemoStage />
+          {/* Scroll-reactive Live Funny Auto-Playing Dashboard Demo */}
+          <div
+            className="will-change-transform transition-transform duration-150"
+            style={{ transform: `translate3d(0, ${stageShift}px, 0) scale(${stageScale})` }}
+          >
+            <LiveDemoStage />
+          </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             {[

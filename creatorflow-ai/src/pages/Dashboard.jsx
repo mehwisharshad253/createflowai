@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'react-toastify'
 import StatCard from '../components/StatCard'
+import Reveal from '../components/Reveal'
 import { useAuth } from '../context/useAuth'
 import { getDashboardStats } from '../services/api'
 
@@ -159,7 +160,8 @@ function Dashboard() {
       </div>
 
       {/* KPI Row */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title="Time Saved"
           value={loading ? '—' : formatTimeSaved(insights.timeSavedMinutes)}
@@ -188,9 +190,11 @@ function Dashboard() {
           icon={Flame}
           accent="from-amber-600/30 to-orange-600/15 text-amber-300"
         />
-      </div>
+        </div>
+      </Reveal>
 
       {/* Analytics Chart + Brand Voice / Pipeline */}
+      <Reveal delay={80}>
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="glass-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-7">
           <div className="flex items-center justify-between">
@@ -296,8 +300,10 @@ function Dashboard() {
           </Link>
         </div>
       </div>
+      </Reveal>
 
       {/* 2x2 Core Generators */}
+      <Reveal delay={100}>
       <div className="grid gap-4 md:grid-cols-2">
         {featureCards.map(({ to, title, description, icon: Icon, iconStyle }) => (
           <div
@@ -325,8 +331,10 @@ function Dashboard() {
           </div>
         ))}
       </div>
+      </Reveal>
 
       {/* Recent Activity */}
+      <Reveal delay={120}>
       <section className="glass-card rounded-2xl p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-base font-semibold text-white">Recent Activity</h3>
@@ -382,6 +390,7 @@ function Dashboard() {
           </div>
         )}
       </section>
+      </Reveal>
     </div>
   )
 }
